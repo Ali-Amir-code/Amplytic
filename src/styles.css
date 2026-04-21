@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark light;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body, html, #root { margin: 0; width: 100%; height: 100%; }
+.app { display: flex; flex-direction: column; height: 100%; }
+.topbar { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #39414f; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.layout { display: grid; grid-template-columns: 280px 1fr 300px; height: calc(100% - 52px); }
+.panel { padding: 12px; overflow: auto; border-right: 1px solid #39414f; }
+.panel.right { border-left: 1px solid #39414f; border-right: none; }
+.panel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.panel button { width: 100%; text-align: left; }
+.canvas { position: relative; background: #14171f; overflow: hidden; }
+.canvas-grid { position: absolute; inset: 0; background-image: radial-gradient(#273142 1px, transparent 0); background-size: 20px 20px; }
+.component { position: absolute; padding: 6px 10px; border: 1px solid #546178; border-radius: 8px; background: #1e2432; color: #d8e3ff; }
+.component.selected { border-color: #7ab8ff; box-shadow: 0 0 0 2px rgba(122,184,255,.2); }
+label { display: grid; gap: 6px; margin-bottom: 12px; }
+input, button, textarea { border-radius: 8px; border: 1px solid #505b70; background: #222a39; color: #edf2ff; padding: 7px 9px; }
+pre { background: #101521; border: 1px solid #39414f; border-radius: 8px; padding: 8px; min-height: 160px; white-space: pre-wrap; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 220px 1fr; }
+  .panel.right { display: none; }
+}
